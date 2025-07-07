@@ -73,7 +73,7 @@ graph TD
 
 - 개발일정 (초안) [링크](Minimum-Visible-Product)
 - Langgraph 구조 (초안) [링크](Chatbot-Structure)
-
+- 프롬프트 인핸서에 대한 검토 내용 [링크](https://github.com/ICA3-Team-NLP1/market-timing-calendar/wiki/%EB%AC%B4%EB%A3%8C-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8-%EC%9D%B8%ED%95%B8%EC%84%9C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%B9%84%EA%B5%90%ED%91%9C)
 2. 질문사항
 - 전체 시스템 구조에 대한 리뷰 부탁 드립니다.
 - MVP & 개발일정에 대한 리뷰 부탁 드립니다.
