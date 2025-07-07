@@ -1,6 +1,6 @@
 1. 현황
 - [기획안](서비스-기획서-(BRD))
-- 전체 시스템 구조
+- 전체 시스템 구조 [링크](System-Architecture)
 ```mermaid
 graph TD
     %% 클라이언트
