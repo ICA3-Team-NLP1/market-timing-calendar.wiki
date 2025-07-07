@@ -45,10 +45,26 @@ graph TD
     ADVICE_CHAIN --> POST_PROCESS
     GENERAL_CHAIN --> POST_PROCESS
     
+    %% 에러 처리
+    POST_PROCESS --> ERROR_CHECK{⚠️ 에러 체크}
+    ERROR_CHECK -->|에러 발생| FALLBACK[🔄 Fallback 응답]
+    ERROR_CHECK -->|정상| RESPONSE_GEN[📤 최종 응답 생성]
+    FALLBACK --> OUTPUT[💬 사용자에게 응답]
+    
     %% 최종 응답 생성
-    POST_PROCESS --> RESPONSE_GEN[📤 최종 응답 생성]
     RESPONSE_GEN --> MEMORY[🧠 대화 메모리 저장]
-    RESPONSE_GEN --> OUTPUT[💬 사용자에게 응답]
+    RESPONSE_GEN --> OUTPUT
+    
+    %% 대화 완료 후 처리
+    OUTPUT --> CONVERSATION_END{🏁 대화 종료?}
+    CONVERSATION_END -->|대화 계속| Input
+    CONVERSATION_END -->|대화 종료| EXP_REWARD[🎯 경험치 지급<br/>+3 EXP]
+    EXP_REWARD --> LEVEL_UPDATE[📈 레벨 업데이트]
+    LEVEL_UPDATE --> USER_CONTEXT
+    
+    %% 선택적 피드백
+    OUTPUT --> FEEDBACK{👍👎 사용자 피드백<br/>선택사항}
+    FEEDBACK --> ANALYTICS[📊 대화 품질 분석]
     
     %% LangGraph 상태 관리
     LG_START --> STATE[📊 LangGraph State<br/>대화 상태 관리]
@@ -57,17 +73,6 @@ graph TD
     STATE --> SCHEDULE_NODE
     STATE --> ADVICE_NODE
     STATE --> GENERAL_NODE
-    
-    %% 피드백 루프
-    OUTPUT --> FEEDBACK{👍👎 사용자 피드백}
-    FEEDBACK --> LEARNING[📈 학습 데이터 축적]
-    LEARNING --> VECTOR_DB
-    
-    %% 에러 처리
-    POST_PROCESS --> ERROR_CHECK{⚠️ 에러 체크}
-    ERROR_CHECK -->|에러 발생| FALLBACK[🔄 Fallback 응답]
-    ERROR_CHECK -->|정상| RESPONSE_GEN
-    FALLBACK --> OUTPUT
     
     %% Tools 연결
     SCHEDULE_CHAIN --> TOOLS[🛠️ LangChain Tools<br/>DB 조회/API 호출]
@@ -83,9 +88,9 @@ graph TD
     classDef output fill:#ec4899,stroke:#be185d,stroke-width:2px,color:#fff
     
     class User,Chat,Input input
-    class LG_START,INTENT,INTENT_CHECK,STATE,POST_PROCESS,ERROR_CHECK workflow
+    class LG_START,INTENT,INTENT_CHECK,STATE,POST_PROCESS,ERROR_CHECK,CONVERSATION_END workflow
     class TERM_NODE,SCHEDULE_NODE,ADVICE_NODE,GENERAL_NODE,TERM_CHAIN,SCHEDULE_CHAIN,ADVICE_CHAIN,GENERAL_CHAIN,TOOLS chain
-    class VECTOR_DB,EVENT_DB,GUIDELINE_DB,USER_CONTEXT,MEMORY,LEARNING data
+    class VECTOR_DB,EVENT_DB,GUIDELINE_DB,USER_CONTEXT,MEMORY data
     class LLM,EXTERNAL_API llm
-    class RESPONSE_GEN,OUTPUT,FEEDBACK,FALLBACK output
+    class RESPONSE_GEN,OUTPUT,FEEDBACK,FALLBACK,EXP_REWARD,LEVEL_UPDATE,ANALYTICS output
 ```
