@@ -4,7 +4,7 @@
 ```mermaid
 graph TD
     %% 사용자
-    User[👤 사용자] --> App[📱 웹 앱<br/>Next.js]
+    User[👤 사용자] --> App[📱 웹 앱<br/>React.js]
     
     %% 인증
     App --> Auth{🔐 인증<br/>Supabase/Firebase/Cognito}
@@ -15,7 +15,7 @@ graph TD
     App --> Profile[👤 사용자 프로필]
     
     %% 백엔드 API
-    Calendar --> API[⚙️ API<br/>Next.js Routes]
+    Calendar --> API[⚙️ API<br/>FastAPI Routes]
     Chatbot --> API
     Profile --> API
     
@@ -25,7 +25,7 @@ graph TD
     
     %% 외부 서비스
     API --> DataSources[📊 데이터 소스<br/>한국은행/연준/Yahoo Finance]
-    Chatbot --> OpenAI[🧠 OpenAI API]
+    Chatbot --> Langchain[🧠 Langchain Framework]
     API --> Notifications[📢 알림<br/>푸시/이메일]
     
     %% 배포
