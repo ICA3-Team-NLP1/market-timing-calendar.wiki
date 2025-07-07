@@ -40,7 +40,7 @@ graph TD
     class User,App,Calendar,Chatbot,Profile frontend
     class Auth,API backend
     class DB data
-    class DataSources,OpenAI,Notifications,Vercel external
+    class DataSources,Langchain,Notifications,Vercel external
 ```
 - 개발일정 (초안) [링크](Mimimum-Visible-Product)
 
