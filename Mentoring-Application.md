@@ -42,7 +42,7 @@ graph TD
     class DB data
     class DataSources,Langchain,Notifications,Vercel external
 ```
-- 개발일정 (초안) [링크](Mimimum-Visible-Product)
+- 개발일정 (초안) [링크](Minimum-Visible-Product)
 
 2. 질문사항
 - 
