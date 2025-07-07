@@ -26,7 +26,10 @@ graph TD
     Core --> VectorDB["🔍 벡터 DB (FAISS/Weaviate)"]
     Core --> LLM["🤖 LLM API (GPT-4o)"]
     VectorDB --> LLM
-```### 구성 요소
+
+```
+
+### 구성 요소
 
 - **클라이언트 (웹/모바일)**: 사용자가 시스템과 상호작용하는 인터페이스입니다. React.js로 구현된 웹 클라이언트와 모바일 앱을 포함합니다.
 - **API 게이트웨이 (FastAPI/Django)**: 모든 클라이언트 요청을 받아 적절한 서비스로 라우팅하며, 인증과 권한 검사를 수행합니다.
