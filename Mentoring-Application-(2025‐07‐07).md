@@ -4,7 +4,7 @@
 ```mermaid
 graph TD
     %% 클라이언트
-    Client[🖥️ 클라이언트<br/>웹/모바일 앱<br/>React.js] --> API[🌐 API 게이트웨이<br/>FastAPI/(Django or React.js)]
+    Client[🖥️ 클라이언트<br/>웹/모바일 앱<br/>React.js] --> API[🌐 API 게이트웨이<br/>FastAPI/Django or React.js]
     
     %% 인증 및 권한
     API --> Auth[🔒 인증/권한 서비스<br/>JWT + OAuth]
