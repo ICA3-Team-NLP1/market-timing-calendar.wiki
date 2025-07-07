@@ -1,5 +1,5 @@
 - [Home](Home)
-  - [기획안](Item-Plan-Page)
+  - [기획안](서비스-기획서-(BRD))
   - [BPMN Diagram](BPMN-Diagram)
   - [MVP (Minimum-Visible-Product) Roadmap](Minimum-Visible-Product)
   - [Mentoring Application](Mentoring-Application)
