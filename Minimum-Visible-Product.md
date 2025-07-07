@@ -9,7 +9,7 @@
 * 🐛 **디버깅**: 실시간 오류 해결 및 최적화
 * 📚 **문서화**: README, API 문서 자동 생성
 
-### **Claude 활용**
+### **ChatGPT / Claude 활용**
 * 📊 **데이터 처리**: 경제 일정 크롤링 스크립트 작성
 * 🤖 **챗봇 로직**: 질의응답 패턴 및 응답 DB 구축
 * 🎨 **콘텐츠 제작**: 초보자용 경제 용어 해설 대량 생성
@@ -139,7 +139,7 @@
 "Generate unit tests for calendar component"
 ```
 
-#### **Claude 활용법**
+#### **ChatGPT / Claude 활용법**
 * 📊 **데이터 크롤링**: "Write a script to scrape Fed meeting dates"
 * 🤖 **챗봇 응답**: "Create 100 Q&A pairs for beginner investors"
 * 📝 **콘텐츠 생성**: "Explain CPI impact on stock market for beginners"
