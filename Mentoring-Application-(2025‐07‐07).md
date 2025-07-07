@@ -3,44 +3,71 @@
 - 전체 시스템플로우 차트
 ```mermaid
 graph TD
-    %% 사용자
-    User[👤 사용자] --> App[📱 웹 앱<br/>React.js]
+    %% 클라이언트
+    Client[🖥️ 클라이언트<br/>웹/모바일 앱<br/>React.js] --> API[🌐 API 게이트웨이<br/>FastAPI/(Django or React.js)]
     
-    %% 인증
-    App --> Auth{🔐 인증<br/>Supabase/Firebase/Cognito}
+    %% 인증 및 권한
+    API --> Auth[🔒 인증/권한 서비스<br/>JWT + OAuth]
     
-    %% 메인 기능들
-    App --> Calendar[📅 캘린더]
-    App --> Chatbot[🤖 AI 챗봇]
-    App --> Profile[👤 사용자 프로필]
+    %% 핵심 서비스들
+    API --> Core[⚙️ 핵심 서비스<br/>캘린더/챗봇/레벨링]
+    API --> Community[🗨️ 커뮤니티 API<br/>사용자 소통]
+    API --> Payment[💳 결제 시스템<br/>Stripe/Toss]
     
-    %% 백엔드 API
-    Calendar --> API[⚙️ API<br/>FastAPI Routes]
-    Chatbot --> LangChain[🔗 LangChain & LangGraph<br/>AI 워크플로우 엔진]
-    Profile --> API
+    %% 데이터베이스들
+    Core --> UserDB[🗄️ 사용자 DB<br/>PostgreSQL]
+    Core --> CalendarDB[🗄️ 일정 DB<br/>PostgreSQL]
+    Community --> UserDB
+    Payment --> UserDB
     
-    %% 데이터베이스
-    Auth --> DB[(🗄️ 데이터베이스<br/>사용자/일정/콘텐츠)]
-    API --> DB
+    %% AI 및 벡터 검색
+    Core --> VectorDB[🔍 벡터 DB<br/>FAISS/Weaviate<br/>RAG 검색]
+    Core --> LLM[🤖 LLM API<br/>GPT-4o]
+    VectorDB --> LLM
     
-    %% 외부 서비스
-    API --> DataSources[📊 데이터 소스<br/>한국은행/연준/Yahoo Finance]
-    LangChain --> LLM[🧠 LLM API<br/>OpenAI/Claude/Gemini]
-    API --> Notifications[📢 알림<br/>푸시/이메일]
+    %% 캐시 및 스토리지
+    Core --> Cache[⚡ 캐시<br/>Redis]
+    Core --> Storage[📂 스토리지<br/>AWS S3]
     
-    %% 배포
-    App --> Vercel[🚀 Vercel<br/>배포 & 호스팅]
+    %% 비동기 처리
+    Core --> Queue[📨 메시지 큐<br/>Celery + Redis]
+    Queue --> Worker[👷 백그라운드 워커<br/>데이터 수집/레벨 관리]
+    
+    %% 워커와 데이터베이스 연결
+    Worker --> UserDB
+    Worker --> CalendarDB
+    Worker --> Storage
+    Worker --> DataSources[📊 외부 데이터 소스<br/>한국은행/연준/Yahoo Finance]
+    
+    %% 인프라 및 운영
+    API --> Docker[🐳 Docker<br/>컨테이너화]
+    Docker --> K8s[☸️ Kubernetes<br/>오케스트레이션]
+    K8s --> Monitoring[📊 모니터링<br/>Prometheus + Grafana]
+    
+    %% CI/CD
+    Client --> CICD[🚀 CI/CD<br/>GitHub Actions]
+    CICD --> K8s
+    
+    %% 보안
+    Auth --> Security[🛡️ 보안<br/>TLS/SSL + 암호화]
+    Security --> API
     
     %% 스타일링
     classDef frontend fill:#3b82f6,stroke:#1e40af,stroke-width:2px,color:#fff
-    classDef backend fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff
-    classDef data fill:#f59e0b,stroke:#d97706,stroke-width:2px,color:#fff
-    classDef external fill:#8b5cf6,stroke:#7c3aed,stroke-width:2px,color:#fff
+    classDef gateway fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff
+    classDef service fill:#f59e0b,stroke:#d97706,stroke-width:2px,color:#fff
+    classDef database fill:#8b5cf6,stroke:#7c3aed,stroke-width:2px,color:#fff
+    classDef ai fill:#ef4444,stroke:#dc2626,stroke-width:2px,color:#fff
+    classDef infra fill:#6b7280,stroke:#4b5563,stroke-width:2px,color:#fff
+    classDef external fill:#ec4899,stroke:#be185d,stroke-width:2px,color:#fff
     
-    class User,App,Calendar,Chatbot,Profile frontend
-    class Auth,API,LangChain backend
-    class DB data
-    class DataSources,LLM,Notifications,Vercel external
+    class Client frontend
+    class API,Auth,Security gateway
+    class Core,Community,Payment,Worker service
+    class UserDB,CalendarDB,Cache,Storage,Queue database
+    class VectorDB,LLM ai
+    class Docker,K8s,Monitoring,CICD infra
+    class DataSources external
 ```
 - 개발일정 (초안) [링크](Minimum-Visible-Product)
 - Langgraph 구조 (초안) [링크](Chatbot-Structure)
