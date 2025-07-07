@@ -1,5 +1,5 @@
 1. 현황
-- [기획안](...)
+- [기획안](Item-Plan-Page)
 - 전체 시스템플로우 차트
 ```mermaid
 graph TD
