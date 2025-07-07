@@ -43,6 +43,7 @@ graph TD
     class DataSources,LLM,Notifications,Vercel external
 ```
 - 개발일정 (초안) [링크](Minimum-Visible-Product)
+- Langgraph 구조 (초안) [링크](Chatbot-Structure)
 
 2. 질문사항
 - MVP & 개발일정에 대한 리뷰 부탁 드립니다.
