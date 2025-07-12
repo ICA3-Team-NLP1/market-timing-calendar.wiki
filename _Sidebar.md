@@ -7,4 +7,4 @@
   - [Mentoring Application](Mentoring-Application-(2025‐07‐07))
   - [프로젝트 관리 방안](Github-Project-Manual)
   - 리서치
-    - [금융 일정 API 조사](Research-Finance-APIs)
+    - [금융 일정 API 조사](금융-일정-API-조사)
